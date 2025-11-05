@@ -1,0 +1,31 @@
+name: Build EXE for Windows
+
+on:
+  workflow_dispatch:  # allows manual run
+  push:               # builds on each code update
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install pyinstaller customtkinter matplotlib pandas numpy
+
+      - name: Build EXE
+        run: |
+          pyinstaller --onefile --noconsole holtrop-mennen.py
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Holtrop-Mennen-EXE
+          path: dist/holtrop-mennen.exe
